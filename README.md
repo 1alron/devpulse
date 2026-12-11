@@ -1,59 +1,138 @@
-﻿# DevPulse
+# DevPulse
 
-**AI-powered engineering intelligence for GitHub repositories.**
+**AI-assisted engineering intelligence for GitHub repositories.**
 
-DevPulse is an open-source project in its early development stage. Its goal is to help engineering teams understand repository activity, review pull requests, and surface actionable insights by combining GitHub data, deterministic analysis, and AI-assisted workflows.
+DevPulse is an early-stage open-source backend project exploring how repository
+activity, pull request analysis, and AI-assisted insights can help engineering
+teams understand and improve their codebases. The long-term direction is a
+modular monolith with clear domain boundaries.
 
-> **Project status:** Initial setup. The features described below are planned and are not available yet.
+> **Status:** Early development. The API currently exposes a health check and
+> environment-based application settings. The capabilities below are planned
+> and are not implemented yet.
+
+## Current capabilities
+
+- FastAPI application with a `GET /health` endpoint.
+- Application name and environment settings loaded from environment variables
+  or a local `.env` file.
+- Automated tests for the health endpoint and settings behavior.
+- GitHub Actions workflow running tests, linting, formatting, and type checks.
 
 ## Planned capabilities
 
-- Connect GitHub repositories and ingest repository events through webhooks.
-- Analyze pull requests asynchronously and produce structured code review findings.
+- Connect GitHub repositories and receive repository events through webhooks.
+- Analyze pull requests asynchronously and return structured code review
+  findings.
 - Track repository activity and engineering health metrics.
-- Search repository source code and documentation using retrieval-augmented generation (RAG).
-- Generate periodic engineering reports from repository activity and analysis results.
-- Deliver notifications through integrations such as email or Telegram.
+- Search source code and documentation with retrieval-augmented generation
+  (RAG).
+- Generate periodic engineering reports based on repository data and analysis.
+- Send notifications through integrations such as email or Telegram.
 
-AI-generated findings are intended to support developer decision-making. They should include relevant context and remain reviewable by a human.
+AI-generated findings are intended to assist developers, include relevant
+context, and remain reviewable by a human.
 
-## Architecture and technology
+## Technology
 
-The project is planned as a **modular monolith**. This keeps domain boundaries clear while avoiding the operational overhead of microservices during early development.
+### In use
 
-The initial backend is planned around:
+- Python 3.12 (minimum declared version: 3.12.3)
+- FastAPI and Pydantic Settings
+- `uv` for project dependencies, lockfile, and virtual environment
+- Ruff for linting and formatting
+- mypy for static type checking
+- pytest for automated tests
+- GitHub Actions for CI
 
-- Python 3.14
-- FastAPI and Pydantic
-- SQLAlchemy 2.x and PostgreSQL
-- Alembic for database migrations
-- Redis and Celery for background processing
-- HTTPX for asynchronous HTTP clients
-- `uv` for Python project and dependency management
-- Ruff, mypy, and pytest for code quality and testing
+### Planned
+
+- SQLAlchemy 2.x, PostgreSQL, and Alembic
+- Redis and Celery for background jobs and caching
+- HTTPX for asynchronous HTTP integrations
 - Docker Compose for local infrastructure
+- OpenAI API and PostgreSQL vector search for AI-assisted analysis and RAG
+- OpenTelemetry and Prometheus for observability
 
-AI, vector search, and observability integrations are planned for later phases. The exact versions and scope will be documented as they are adopted.
-
-## Development roadmap
-
-1. **Foundation:** project tooling, API skeleton, database, migrations, and authentication.
-2. **GitHub integration:** repository management, GitHub API client, and verified webhooks.
-3. **Asynchronous processing:** background jobs, retries, idempotency, caching, and rate limiting.
-4. **AI-assisted analysis:** structured pull request reviews and usage tracking.
-5. **Repository search and reports:** embeddings, PostgreSQL vector search, RAG, and engineering reports.
-6. **Production readiness:** automated tests, CI, deployment documentation, and observability.
-
-This roadmap is a direction, not a delivery commitment. Features will be marked complete as they are implemented and verified.
+Planned technologies may change as implementation needs become clearer.
 
 ## Getting started
 
-The project is being initialized. Setup instructions will be added when the first runnable application is available.
+### Prerequisites
+
+- Python 3.12.3 or newer within the supported 3.12 series
+- [`uv`](https://docs.astral.sh/uv/)
+
+### Install dependencies
+
+From the repository root, create and synchronize the project environment:
+
+```bash
+uv sync
+```
+
+### Configure the application
+
+The application works with its default settings. To override them locally,
+copy the example file and edit the values:
+
+```bash
+cp .env.example .env
+```
+
+Currently recognized settings are `APP_NAME` and `APP_ENV`. The other entries
+in `.env.example` are placeholders for planned integrations and are not read by
+the application yet. Keep secrets in your local `.env`; it is excluded from
+version control.
+
+### Run the API
+
+```bash
+uv run uvicorn devpulse.main:app --app-dir src --reload
+```
+
+Open <http://127.0.0.1:8000/health> to check the health endpoint and
+<http://127.0.0.1:8000/docs> to explore the generated OpenAPI documentation.
+Stop the development server with `Ctrl+C`.
+
+## Quality checks
+
+Run the project checks from the repository root:
+
+```bash
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src/devpulse
+```
+
+GitHub Actions runs the same checks on pushes and pull requests.
+
+## Roadmap
+
+1. **Foundation:** API skeleton, configuration, database access, migrations,
+   and authentication.
+2. **GitHub integration:** repository management, GitHub API client, and
+   verified webhooks.
+3. **Asynchronous processing:** background jobs, retries, idempotency,
+   caching, and rate limiting.
+4. **AI-assisted analysis:** structured pull request reviews and usage
+   tracking.
+5. **Repository search and reports:** embeddings, vector search, RAG, and
+   engineering reports.
+6. **Production readiness:** broader automated tests, CI/CD, deployment
+   documentation, and observability.
+
+This roadmap is directional, not a delivery commitment. Items will be
+identified as complete only after implementation and verification.
 
 ## Contributing
 
-Contributions and feedback will be welcome as the project takes shape. Contribution guidelines, development setup, and code of conduct will be published before the project opens for external contributions.
+Contributions and feedback are welcome. See [AGENTS.md](AGENTS.md) for the
+current development commands and contributor guidance. Please keep changes
+focused, add or update tests when behavior changes, and do not commit secrets.
 
 ## License
 
-No license has been selected yet. Until a license file is added, all rights are reserved by the copyright holder.
+No license has been selected yet. Until a license is added, all rights are
+reserved by the copyright holder.
