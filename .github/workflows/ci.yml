@@ -12,6 +12,21 @@ jobs:
     name: Tests and code quality
     runs-on: ubuntu-latest
 
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_DB: devpulse
+          POSTGRES_USER: devpulse
+          POSTGRES_PASSWORD: devpulse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,6 +43,8 @@ jobs:
         run: uv sync --locked
 
       - name: Run tests
+        env:
+          DATABASE_URL: postgresql+asyncpg://devpulse:devpulse@localhost:5432/devpulse
         run: uv run --locked pytest
 
       - name: Check lint
