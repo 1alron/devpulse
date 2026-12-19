@@ -1,3 +1,5 @@
+import pytest
+
 from devpulse.core.config import Settings
 
 
@@ -8,7 +10,9 @@ def test_settings_use_defaults() -> None:
     assert settings.app_env == "development"
 
 
-def test_settings_read_environment_variables(monkeypatch) -> None:
+def test_settings_read_environment_variables(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setenv("APP_NAME", "DevPulse Test")
     monkeypatch.setenv("APP_ENV", "test")
 
